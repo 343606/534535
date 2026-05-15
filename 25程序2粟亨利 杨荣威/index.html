@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<!-- 声明这是一个HTML5文档 -->
+<html lang="zh-CN">
+<!-- 网页语言设置为简体中文 -->
+<head>
+<!-- 网页头部开始，存放设置信息 -->
+    <meta charset="UTF-8">
+    <!-- 设置网页编码为UTF-8，确保中文不乱码 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- 适配手机屏幕，禁止缩放 -->
+    <title>深圳华夏技工学校 - 校园开放日</title>
+    <!-- 浏览器标签页显示的标题 -->
+    <style>
+    <!-- 开始写CSS样式，控制网页外观 -->
+        * {
+            margin: 0;
+            /* 清除所有元素默认外边距 */
+            padding: 0;
+            /* 清除所有元素默认内边距 */
+            box-sizing: border-box;
+            /* 让宽高计算包含边框和内边距 */
+            font-family: "微软雅黑", sans-serif;
+            /* 全局默认字体：微软雅黑 */
+        }
+
+        :root {
+            --main-red: #C41E2A;
+            /* 定义主题红色变量 */
+            --gold: #FFD700;
+            /* 定义金色变量 */
+            --bg-light: #f8f5f0;
+            /* 定义浅背景色变量 */
+            --bg-gray: #eeeeee;
+            /* 定义灰色变量 */
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap');
+        /* 导入在线毛笔字体 */
+        .maobi {
+            font-family: 'Ma Shan Zheng', cursive !important;
+            /* 设置毛笔字体 */
+            letter-spacing: 2px;
+            /* 字间距2px */
+        }
+
+        body {
+            background: linear-gradient(to bottom, var(--bg-light), var(--bg-gray));
+            /* 页面背景从上到下渐变 */
+            min-height: 100vh;
+            /* 页面最小高度为屏幕高度 */
+        }
+
+        .top-banner {
+            background-color: var(--main-red);
+            padding: 30px 15px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .school-logo {
+    width: 90px;
+    /* 校徽宽度 */
+    height: 90px;
+    /* 校徽高度 */
+    border-radius: 50%;
+    /* 圆形 */
+    border: 4px solid var(--gold);
+    /* 金色边框 */
+    object-fit: cover;
+    /* 图片不变形 */
+    margin-bottom: 15px;
+        }
+
+        .school-name {
+            font-size: 32px;
+            /* 学校名称字号 */
+            font-weight: bold;
+            /* 加粗 */
+            margin-bottom: 8px;
+            /* 底部间距 */
+        }
+
+        .open-day {
+            font-size: 46px;
+            /* 开放日标题字号 */
+            color: var(--gold);
+            /* 金色文字 */
+            font-weight: bold;
+            /* 加粗 */
+            margin: 10px 0;
+            /* 上下外边距10 */
+        }
+
+        .activity-date {
+            font-size: 20px;
+            /* 日期字号 */
+            font-weight: bold;
+            /* 加粗 */
+            font-family: "微软雅黑", sans-serif;
+            /* 强制微软雅黑 */
+            margin-top: 8px;
+            /* 上间距 */
+            opacity: 0.95;
+            /* 透明度 */
+        }
+
+        .section-title {
+            text-align: center;
+            /* 标题居中 */
+            font-size: 38px;
+            /* 模块大标题字号 */
+            color: var(--main-red);
+            /* 红色文字 */
+            margin: 40px 0 20px;
+            /* 外边距 */
+            font-weight: bold;
+            /* 加粗 */
+        }
+
+        .section-title::after {
+            content: "";
+            /* 伪元素内容为空 */
+            width: 80px;
+            /* 横线宽度 */
+            height: 3px;
+            /* 横线高度 */
+            background: var(--gold);
+            /* 横线颜色 */
+            display: block;
+            /* 块级显示 */
+            margin: 8px auto 0;
+            /* 居中 */
+            border-radius: 2px;
+            /* 圆角 */
+        }
+
+        .timeline {
+            max-width: 100%;
+            /* 最大宽度100% */
+            margin: 0 auto 40px;
+            /* 居中，底部间距40 */
+            padding: 0 15px;
+            /* 左右内边距15 */
+        }
+
+        .time-item {
+            border-left: 3px solid var(--main-red);
+            /* 左边红色竖线 */
+            padding: 15px 15px 15px 20px;
+            /* 内边距 */
+            margin-bottom: 15px;
+            /* 底部间距 */
+            position: relative;
+            /* 相对定位 */
+            background: white;
+            /* 白色背景 */
+            border-radius: 0 6px 6px 0;
+            /* 右侧圆角 */
+        }
+
+        .time-item::before {
+            content: "";
+            /* 圆点内容为空 */
+            width: 12px;
+            /* 圆点宽度 */
+            height: 12px;
+            /* 圆点高度 */
+            background: var(--gold);
+            /* 圆点颜色 */
+            border-radius: 50%;
+            /* 圆形 */
+            position: absolute;
+            /* 绝对定位 */
+            left: -6px;
+            /* 靠左偏移 */
+            top: 20px;
+            /* 靠上偏移 */
+        }
+
+        .time {
+            font-size: 16px;
+            /* 时间文字大小 */
+            color: var(--main-red);
+            /* 红色 */
+            font-weight: bold;
+            /* 加粗 */
+            margin-bottom: 5px;
+            /* 底部间距 */
+        }
+
+        .place {
+            margin: 5px 0;
+            /* 上下间距 */
+            font-weight: bold;
+            /* 加粗 */
+            font-size: 15px;
+            /* 字号 */
+        }
+
+        .campus-scroll {
+            display: flex;
+            /* 横向排列 */
+            overflow-x: auto;
+            /* 横向滚动 */
+            gap: 15px;
+            /* 图片间距15 */
+            padding: 10px 15px 20px;
+            /* 内边距 */
+        }
+
+        .campus-card {
+            min-width: 240px;
+            /* 卡片最小宽度 */
+            background: white;
+            /* 白色背景 */
+            border: 2px solid var(--main-red);
+            /* 红色边框 */
+            border-radius: 10px;
+            /* 圆角 */
+            padding: 15px;
+            /* 内边距 */
+            text-align: center;
+            /* 内容居中 */
+        }
+
+        .campus-img {
+            width: 100%;
+            /* 图片宽度100% */
+            height: 160px;
+            /* 图片高度 */
+            object-fit: cover;
+            /* 不变形 */
+            border-radius: 6px;
+            /* 圆角 */
+            margin-bottom: 12px;
+            /* 底部间距 */
+        }
+
+        .campus-card h3 {
+            color: var(--main-red);
+            /* 红色标题 */
+            margin-bottom: 6px;
+            /* 底部间距 */
+            font-size: 17px;
+            /* 字号 */
+        }
+
+        .daily-box {
+            max-width: 100%;
+            /* 最大宽度 */
+            margin: 0 auto 40px;
+            /* 居中，底部间距 */
+            padding: 0 15px;
+            /* 左右内边距 */
+        }
+        .daily-wrap {
+            display: grid;
+            /* 网格布局 */
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            /* 自动适应列数 */
+            gap: 15px;
+            /* 间距 */
+        }
+        .daily-card {
+            background: #fff;
+            /* 白色背景 */
+            border-radius: 10px;
+            /* 圆角 */
+            overflow: hidden;
+            /* 隐藏超出部分 */
+            border: 2px solid var(--main-red);
+            /* 红色边框 */
+        }
+        .daily-media {
+            width: 100%;
+            /* 宽度100% */
+            height: 180px;
+            /* 高度 */
+            object-fit: cover;
+            /* 不变形 */
+			
+        }
+
+        .culture-box {
+            padding: 0 15px;
+            /* 左右内边距 */
+            margin-bottom: 40px;
+            /* 底部间距 */
+        }
+        .culture-item {
+            background: white;
+            /* 白色背景 */
+            padding: 15px;
+            /* 内边距 */
+            border-radius: 8px;
+            /* 圆角 */
+            margin-bottom: 10px;
+            /* 底部间距 */
+            border-left: 4px solid var(--main-red);
+            /* 左边红线 */
+        }
+
+        .pro-box {
+            max-width: 100%;
+            /* 最大宽度 */
+            margin: 0 auto 40px;
+            /* 居中 */
+            display: grid;
+            /* 网格布局 */
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            /* 自适应列 */
+            gap: 15px;
+            /* 间距 */
+            padding: 0 15px;
+            /* 左右内边距 */
+        }
+
+        .pro-card {
+            background: white;
+            /* 白色背景 */
+            border-radius: 10px;
+            /* 圆角 */
+            padding: 12px;
+            /* 内边距 */
+            text-align: center;
+            /* 居中 */
+            border: 2px solid var(--main-red);
+            /* 红色边框 */
+        }
+
+        .pro-img {
+            width: 100%;
+            /* 宽度100% */
+            height: 160px;
+            /* 高度 */
+            object-fit: cover;
+            /* 不变形 */
+            border-radius: 6px;
+            /* 圆角 */
+            margin-bottom: 10px;
+            /* 底部间距 */
+        }
+
+        .pro-card h3 {
+            color: var(--main-red);
+            /* 红色 */
+            margin-bottom: 6px;
+            /* 底部间距 */
+            font-size: 17px;
+            /* 字号 */
+        }
+
+        .pro-card p {
+            font-size: 14px;
+            /* 字号 */
+            color: #555;
+            /* 灰色文字 */
+            line-height: 1.4;
+            /* 行高 */
+        }
+
+        .job-box {
+            background: white;
+            /* 白色背景 */
+            margin: 0 15px 40px;
+            /* 外边距 */
+            padding: 20px;
+            /* 内边距 */
+            border-radius: 10px;
+            /* 圆角 */
+            border-top: 5px solid var(--main-red);
+            /* 顶部红线 */
+        }
+
+        .quiz-container {
+            max-width: 100%;
+            /* 最大宽度 */
+            margin: 0 15px 40px;
+            /* 外边距 */
+            padding: 20px 15px;
+            /* 内边距 */
+            background: white;
+            /* 白色背景 */
+            border-radius: 10px;
+            /* 圆角 */
+            border-top: 5px solid var(--main-red);
+            /* 顶部红线 */
+            text-align: center;
+            /* 居中 */
+        }
+
+        .scan-qrcode {
+            width: 160px;
+            /* 二维码宽度 */
+            height: 160px;
+            /* 二维码高度 */
+            margin: 15px auto;
+            /* 居中 */
+            border: 2px solid var(--main-red);
+            /* 红色边框 */
+            border-radius: 10px;
+            /* 圆角 */
+        }
+
+        .scan-tip {
+            font-size: 16px;
+            /* 字号 */
+            color: #333;
+            /* 深灰色 */
+            margin: 10px 0;
+            /* 上下间距 */
+            line-height: 1.6;
+            /* 行高 */
+        }
+
+        .prize-box {
+            max-width: 100%;
+            /* 最大宽度 */
+            margin: 0 15px 40px;
+            /* 外边距 */
+            background: #fff8f8;
+            /* 浅粉色背景 */
+            padding: 20px 15px;
+            /* 内边距 */
+            border-radius: 10px;
+            /* 圆角 */
+            border-left: 5px solid var(--main-red);
+            /* 左边红线 */
+            text-align: center;
+            /* 全部居中 */
+        }
+
+        .prize-item {
+            margin: 8px 0;
+            /* 上下间距 */
+            font-size: 15px;
+            /* 字号 */
+            line-height: 1.5;
+            /* 行高 */
+        }
+
+        footer {
+            background: var(--main-red);
+            /* 底部红色背景 */
+            color: white;
+            /* 白色文字 */
+            text-align: center;
+            /* 居中 */
+            padding: 30px 15px;
+            /* 内边距 */
+            margin-top: 40px;
+            /* 上间距 */
+        }
+
+        .footer-logo {
+            width: 70px;
+            /* 底部校徽宽度 */
+            height: 70px;
+            /* 底部校徽高度 */
+            border-radius: 50%;
+            /* 圆形 */
+            border: 3px solid var(--gold);
+            /* 金色边框 */
+            margin-bottom: 15px;
+            /* 底部间距 */
+        }
+
+        .footer-info {
+            margin: 8px 0;
+            /* 上下间距 */
+            font-size: 15px;
+            /* 字号 */
+        }
+
+        .footer-qrcode {
+            display: flex;
+            /* 横向排列 */
+            justify-content: center;
+            /* 居中 */
+            gap: 30px;
+            /* 间距 */
+            margin-top: 20px;
+            /* 上间距 */
+        }
+
+        .footer-qrcode img {
+            width: 90px;
+            /* 二维码宽度 */
+            height: 90px;
+            /* 二维码高度 */
+            border-radius: 6px;
+            /* 圆角 */
+        }
+
+        .footer-qrcode p {
+            margin-top: 6px;
+            /* 上间距 */
+            font-size: 13px;
+            /* 字号 */
+        }
+		.daily-card h3{
+			font-size :20px;
+		    color: var(--main-red);
+			text-align: center;
+		}
+		#menu{
+    height: 30px;
+    width: 450px;
+    margin-left: auto;
+    margin-bottom: 20px;
+		}
+		#menu a{
+    text-decoration: none;
+    color: #FFFFFF;
+    font-size: 20px;
+    font-family: "微软雅黑";
+    font-weight: bolder;
+    line-height: 30px;
+    margin-left: 5px;			
+		}
+		#menu li{
+    list-style-image: none;
+    list-style-type: none;
+		}
+    </style>
+    <!-- 样式结束 -->
+</head>
+<!-- 头部结束 -->
+
+<body>
+<!-- 网页正文内容开始 -->
+    <div class="top-banner">
+    <!-- 顶部红色大横幅 -->
+		<nav id="menu">
+			<li>
+				<a href="#kfr"> 日程时间</a>
+				<a href="#xyfc"> 校园风采</a>
+				<a href="#zyzs"> 专业展示</a>
+				<a href="#whhd"> 文化活动</a>
+				<a href="#jzhd"> 家长互动</a>
+			</li>
+		</nav>
+        <img src="images/校徽.jpg" alt="校徽" class="school-logo">
+        <!-- 校徽图片 -->
+        <div class="school-name">深圳华夏技工学校</div>
+        <!-- 学校名称 -->
+        <div class="open-day maobi">校园开放日</div>
+        <!-- 活动主标题 -->
+        <div class="activity-date">活动日期：2026年5月15日 · 诚邀莅临</div>
+        <!-- 活动日期 -->
+		
+    </div>
+    <!-- 顶部横幅结束 -->
+
+    <h2 class="section-title maobi">开放日日程安排</h2>
+    <!-- 日程安排标题 -->
+    <div class="timeline" id="kfr">
+    <!-- 时间轴容器 -->
+        <div class="time-item">
+        <!-- 时间项1 -->
+            <div class="time">8：30&nbsp;</div>
+            <!-- 时间 -->
+            <div class="place">校门口签到区</div>
+            <!-- 地点 -->
+            <div>领取校园手册、参观指南、活动礼品</div>
+            <!-- 内容 -->
+        </div>
+        <div class="time-item">
+        <!-- 时间项2 -->
+            <div class="time">09:00 - 09:30</div>
+            <div class="place">教学楼 && 实训中心</div>
+            <div>9点到阶梯教室开幕式</div>
+        </div>
+        <div class="time-item">
+        <!-- 时间项3 -->
+            <div class="time">09:30 - 11:00</div>
+            <div class="place">校园全域参观</div>
+            <div>学生宿舍、食堂、运动场、校园环境全方位参观</div>
+        </div>
+        <div class="time-item">
+        <!-- 时间项4 -->
+            <div class="time">11:00</div>
+            <div class="place">共进午餐</div>
+            <div>每位家长都有伴手礼</div>
+        </div>
+        <div class="time-item">
+        <!-- 时间项5 -->
+            <div class="time">11:30 - 12:00</div>
+            <div class="place">自由咨询 & 离校</div>
+            <div>专业答疑、政策解读、报名指导</div>
+        </div>
+    </div>
+    <!-- 时间轴结束 -->
+
+<h2 class="section-title maobi">校园环境 · 实景展示</h2>
+    <!-- 校园环境标题 -->
+    <div class="campus-scroll" id="xyfc">
+    <!-- 图片横向滚动区 -->
+        <div class="campus-card">
+        <!-- 卡片1 -->
+            <img class="campus-img" src="images/微信图片_20260509130650_3_31.jpg" alt="教学楼">
+            <h3>教学楼</h3>
+            <p>现代化智慧教室，多媒体教学，学习氛围浓厚</p>
+        </div>
+        <div class="campus-card">
+        <!-- 卡片2 -->
+            <img class="campus-img" src="images/微信图片_2026-05-09_130904_475.jpg" alt="实训基地">
+            <h3>实训基地</h3>
+            <p>高端专业设备，实战化教学，技能快速提升</p>
+        </div>
+        <div class="campus-card">
+        <!-- 卡片3 -->
+            <img class="campus-img" src="images/微信图片_20260509130241_2_31.jpg" alt="学生宿舍">
+            <h3>学生宿舍</h3>
+            <p>7人间，空调热水，独立卫浴，温馨舒适</p>
+        </div>
+        <div class="campus-card">
+        <!-- 卡片4 -->
+            <img class="campus-img" src="images/微信图片_20260509153952_1_51.jpg" alt="食堂">
+            <h3>校园食堂</h3>
+            <p>营养配餐，菜品丰富，干净卫生，价格实惠</p>
+        </div>
+        <div class="campus-card">
+        <!-- 卡片5 -->
+            <img class="campus-img" src="images/微信图片_20260509115752_27_15.jpg" alt="运动场">
+            <h3>运动场地</h3>
+            <p>篮球场、羽毛球场、跑道齐全，丰富课余生活</p>
+        </div>
+    </div>
+    <!-- 图片区结束 -->
+
+<h2 class="section-title maobi">校园日常风采</h2>
+    <!-- 日常风采标题 -->
+    <div class="daily-box">
+    <!-- 照片视频区 -->
+        <div class="daily-wrap">
+        <!-- 网格布局 -->
+            <div class="daily-card">
+            <!-- 照片1 -->
+                <img class="daily-media" src="images/微信图片.jpg" alt="校园日常">
+				<h3>日常教学</h3>
+            </div>
+            <div class="daily-card">
+            <!-- 照片2 -->
+                <img class="daily-media" src="images/微信图片 (2).jpg" alt="活动瞬间">
+				<h3>日常校园活动</h3>
+            </div>
+            <div class="daily-card">
+            <!-- 视频 -->
+                <video class="daily-media" controls muted playsinline>
+                    <source src="images/947372058.mp4" type="video/mp4">
+                </video>
+				<h3>校园活动比赛</h3>
+            </div>
+        </div>
+    </div>
+    <!-- 照片视频区结束 -->
+
+    <h2 class="section-title maobi" id="whhd">校园文化活动</h2>
+    <!-- 文化活动标题 -->
+    <div class="culture-box">
+    <!-- 活动列表 -->
+        <div class="culture-item">🎓 技能大赛：锤炼专业本领，展示学子风采</div>
+        <div class="culture-item">🎈 文体活动：运动会、文艺汇演、社团活动丰富</div>
+        <div class="culture-item">🤝 志愿服务：培养责任担当，提升综合素质</div>
+        <div class="culture-item">🏅 校企活动：企业参观、岗位实践、提前接轨职场</div>
+    </div>
+    <!-- 活动列表结束 -->
+
+    <h2 class="section-title maobi" id="zyzs">热门专业 & 就业成果</h2>
+    <!-- 专业介绍标题 -->
+    <div class="pro-box">
+    <!-- 专业卡片区 -->
+        <div class="pro-card">
+        <!-- 专业1 -->
+            <img class="pro-img" src="images/微信图片_2026-05-09_130858_735.jpg" alt="计算机网络应用">
+            <h3>计算机网络应用</h3>
+            <p>网络运维、软件开发、新媒体运营，就业面广</p>
+        </div>
+        <div class="pro-card">
+        <!-- 专业2 -->
+            <img class="pro-img" src="images/微信图片_20260509195812_36_33.jpg" alt="汽车维修">
+            <h3>汽车维修</h3>
+            <p>新能源汽车、智能检测，企业紧缺人才</p>
+        </div>
+        <div class="pro-card">
+        <!-- 专业3 -->
+            <img class="pro-img" src="images/微信图片_2026-05-09_130925_287.jpg" alt="护理专业">
+            <h3>护理专业</h3>
+            <p>医疗护理、康复保健，稳定体面好就业</p>
+        </div>
+    </div>
+    <!-- 专业介绍结束 -->
+
+    <h2 class="section-title maobi">升学就业保障</h2>
+    <!-- 就业保障标题 -->
+    <div class="job-box">
+    <!-- 保障内容 -->
+        <p style="margin-bottom:10px;">✅ 校企合作单位超100家，毕业即就业</p>
+        <p style="margin-bottom:10px;">✅ 升学通道畅通：高职、大专、本科均可报考</p>
+        <p style="margin-bottom:10px;">✅ 一对一就业推荐，终身就业服务</p>
+        <p style="margin-bottom:10px;">✅ 技能+学历双提升，未来发展更有保障</p>
+    </div>
+    <!-- 保障结束 -->
+
+    <h2 class="section-title maobi" id="jzhd">家长互动快问快答</h2>
+    <!-- 互动标题 -->
+    <div class="quiz-container">
+    <!-- 互动模块 -->
+        <div class="scan-tip">
+            <p>📱 微信扫码参与答题抽奖</p>
+            <p>生活常识答题 · 简单易答 · 人人有奖</p>
+        </div>
+        <img src="images/测评问卷 (1).png" class="scan-qrcode">
+        <div class="scan-tip">
+            扫码填写姓名+手机号 → 完成答题 → 截图结果<br>
+            开放日当天凭截图现场兑换礼品
+        </div>
+    </div>
+    <!-- 互动模块结束 -->
+
+    <h2 class="section-title maobi">奖品展示与兑换说明</h2>
+    <!-- 奖品标题 -->
+    <div class="prize-box">
+    <!-- 奖品区 -->
+        <div class="prize-item">🏆 答对5题 → 一等奖笔记本*5</div>
+        <div class="prize-item">🥈 答对3-4题 → 二等奖文具袋*10</div>
+        <div class="prize-item">🥉 答对1-2题 → 三等奖扇子*10 或笔*30</div>
+        <div class="prize-item">🎁 答对0题 → 参与奖护身符或一瓶水</div>
+        <br>
+        <div style="font-weight:bold; margin-top:8px;">兑奖方式：</div>
+        <div>截图保存答题结果，开放日当天现场领取</div>
+    </div>
+    <!-- 奖品区结束 -->
+
+    <footer>
+    <!-- 底部信息 -->
+        <img src="images/校徽.jpg" alt="校徽" class="footer-logo">
+        <h2>深圳华夏技工学校</h2>
+        <div class="footer-info">学校地址：深圳市坪山区龙田街道同富裕路莹展花园</div>
+        <div class="footer-info">咨询电话：0755-28380067</div>
+        <div class="footer-info">官方网站：www.szhxjx.com</div>
+
+        <div class="footer-qrcode">
+            <div>
+                <img src="images/ABUIABACGAAgwZ_FzgYo8_GzvgIw6DY44SY.webp" alt="官方公众号">
+                <p>官方公众号</p>
+            </div>
+        </div>
+    </footer>
+    <!-- 底部结束 -->
+</body>
+<!-- 正文结束 -->
+</html>
+<!-- 网页结束 -->
